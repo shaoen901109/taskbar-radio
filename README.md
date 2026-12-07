@@ -65,7 +65,7 @@ Edit `config.json` next to `taskbar_player.py` and restart the program. Missing 
 | `primary_tray_gap_dip` | `6` | gap to the tray on the primary taskbar (DIP) |
 | `reposition_ms` | `500` | reposition / re-topmost interval |
 | `hide_when_fullscreen` | `true` | hide while a fullscreen window is in front |
-| `hide_scope` | `"any_monitor"` | fullscreen hiding scope |
+| `hide_scope` | `"same_monitor"` | `same_monitor`: hide only on the monitor showing the fullscreen window; `any_monitor`: hide on every monitor |
 | `marquee_px_per_s` | `6` | title scroll speed (kept very slow so it doesn't pull your eye) |
 | `marquee_pause_s` | `5` | pause at the start of each scroll cycle (seconds) |
 

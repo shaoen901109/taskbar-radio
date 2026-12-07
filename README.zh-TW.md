@@ -65,7 +65,7 @@ pip install -r requirements.txt
 | `primary_tray_gap_dip` | `6` | 主工作列：與系統匣的間距（DIP） |
 | `reposition_ms` | `500` | 重新定位／重新置頂的間隔 |
 | `hide_when_fullscreen` | `true` | 有全螢幕視窗在前景時隱藏 |
-| `hide_scope` | `"any_monitor"` | 全螢幕隱藏的範圍 |
+| `hide_scope` | `"same_monitor"` | `same_monitor`＝只藏全螢幕視窗所在的螢幕；`any_monitor`＝所有螢幕都藏 |
 | `marquee_px_per_s` | `6` | 曲名跑馬燈速度（刻意極慢，不搶視覺焦點） |
 | `marquee_pause_s` | `5` | 每繞完一圈回到開頭停留的秒數 |
 

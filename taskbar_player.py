@@ -30,7 +30,7 @@ DEFAULT_CFG = {
     "root": os.path.join(os.path.expanduser("~"), "Music"), "suites": [], "volume": 50,
     "width_dip": 200, "pad_dip": 2, "theme": "auto", "show_on": "primary",
     "secondary_right_offset_dip": 293, "primary_tray_gap_dip": 6,
-    "reposition_ms": 500, "hide_when_fullscreen": True, "hide_scope": "any_monitor",
+    "reposition_ms": 500, "hide_when_fullscreen": True, "hide_scope": "same_monitor",
     "marquee_px_per_s": 6, "marquee_pause_s": 5,
 }
 
@@ -251,10 +251,15 @@ class Engine:
     def watchdog(self, stall_s=2.0):
         """音效裝置被系統拔掉／切換（藍牙、HDMI 休眠、預設裝置變更）後回呼會停住：
         沒聲音、波形不動，且不會丟錯。偵測到就丟掉舊裝置重開一個。回傳是否重開。"""
-        if self.dev is None or time.monotonic() - self.last_cb < stall_s:
+        if time.monotonic() - self.last_cb < stall_s:
             return False
-        old, self.dev = self.dev, None
-        threading.Thread(target=lambda: _quiet_close(old), daemon=True).start()  # 卡住的裝置 close 可能會等
+        if self.dev is None:
+            if not self.playing:
+                return False
+        else:
+            old, self.dev = self.dev, None
+            threading.Thread(target=lambda: _quiet_close(old), daemon=True).start()  # 卡住的裝置 close 可能會等
+        self.last_cb = time.monotonic()  # 重開失敗（裝置還沒就緒）時，隔 stall_s 秒再試
         self._ensure_dev()
         return True
 
@@ -747,7 +752,8 @@ class Manager:
                 bar.light = self.light
                 self.bars[hwnd] = bar
             bar.k = k
-            hide = fs is not None and (CFG["hide_scope"] != "same_monitor" or int(hmon) == fs)
+            # 預設只藏全螢幕視窗所在螢幕的播放器（主螢幕開遊戲時副螢幕照常顯示）；"any_monitor"＝任一螢幕全螢幕都藏
+            hide = fs is not None and (CFG["hide_scope"] == "any_monitor" or int(hmon) == fs)
             if hide:
                 if bar.isVisible():
                     bar.hide()

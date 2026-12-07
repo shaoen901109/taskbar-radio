@@ -10,7 +10,7 @@
   "primary_tray_gap_dip": 6,
   "reposition_ms": 500,
   "hide_when_fullscreen": true,
-  "hide_scope": "any_monitor",
+  "hide_scope": "same_monitor",
   "marquee_px_per_s": 6,
   "marquee_pause_s": 5
 }
